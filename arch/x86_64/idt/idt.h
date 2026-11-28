@@ -3,10 +3,14 @@
 #define IDT_H
 
 typedef struct {
-    int type; // Exception or interrupt
-    void* handle_address;
-}InterruptDesciptor;
+    uint16_t offset_1; // offset 0..15
+    uint16_t segment_selector; 
+    uint16_t p_dpl_type; // first three bits IST, 8..11 bits for TYPE, 13 and 14 bits for DPL, the last bit for P
+    uint16_t offset_2; // offset 16..31
+    uint32_t offset_3; // offset 32..63
+    uint32_t reserved;
+}interrupt_descriptor;
 
-InterruptDesciptor array[256];
+interrupt_descriptor interrupt_descriptor_table[256];
 
 #endif
