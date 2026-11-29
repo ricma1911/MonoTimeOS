@@ -11,6 +11,7 @@ typedef struct {
     uint32_t reserved;
 }interrupt_descriptor;
 
-interrupt_descriptor interrupt_descriptor_table[256];
+void idt_init(void);
+void idt_load(void); //.globl in .S
 
 #endif
