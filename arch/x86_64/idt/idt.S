@@ -10,3 +10,5 @@ idtr:
 idt_load:
     lidt [idtr]
     ret # return to old stack frame
+
+.section .note.GNU-stack,"",@progbits
