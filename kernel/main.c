@@ -1,4 +1,6 @@
 #include <drivers/video/vga.h>
+#include <arch/x86_64/idt/idt.h>
+
 void kernel_main(){
     const char* hw = "Hello, world!";
     int i = 0;
@@ -11,4 +13,5 @@ void kernel_main(){
         i++;
     }
     vga_print(hw);
+    idt_init();
 }
