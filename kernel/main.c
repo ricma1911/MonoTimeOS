@@ -1,5 +1,6 @@
 #include <drivers/video/vga.h>
 #include <arch/x86_64/idt/idt.h>
+#include <arch/x86_64/idt/tests/idt_test.h>
 
 void kernel_main(){
     const char* hw = "Hello, world!";
@@ -14,4 +15,5 @@ void kernel_main(){
     }
     vga_print(hw);
     idt_init();
+    //divide_zero_test();
 }
