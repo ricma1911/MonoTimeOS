@@ -25,8 +25,11 @@ main.o: kernel/main.c
 vga.o: drivers/video/vga.c
 	$(CC) $(CFLAGS) -c $< -o vga.o
 
-idt_combined.o: idt.o idt_load.o 
+idt_combined.o: idt.o idt_load.o interrupt_handlers.o
 	$(CC) $(CFLAGS) -Wl,-r -no-pie $^ -o idt_combined.o
+
+interrupt_handlers.o: arch/x86_64/idt/interrupt_handlers.c 
+	$(CC) $(CFLAGS) -c $< -o interrupt_handlers.o
 
 idt_load.o: arch/x86_64/idt/idt.S
 	$(CC) $(CFLAGS) -c $< -o idt_load.o
