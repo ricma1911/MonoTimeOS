@@ -2,7 +2,7 @@
 #ifndef IDT_H
 #define IDT_H
 
-typedef struct {
+typedef struct __attribute__((packed)){
     uint16_t offset_1; // offset 0..15
     uint16_t segment_selector; 
     uint16_t p_dpl_type; // first three bits IST, 8..11 bits for TYPE, 13 and 14 bits for DPL, the last bit for P

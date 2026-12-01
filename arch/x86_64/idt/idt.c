@@ -1,6 +1,7 @@
 #include "idt.h"
 #include "interrupt_handlers.h"
 
+__attribute__((aligned(16)))
 interrupt_descriptor interrupt_descriptor_table[256];
 
 void idt_init(){
