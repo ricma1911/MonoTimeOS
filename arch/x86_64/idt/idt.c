@@ -19,7 +19,7 @@ void idt_init(){
     interrupt_descriptor_table[8].offset_2 = (uint16_t) (pointer_value_double_fault >> 16);
     interrupt_descriptor_table[8].offset_3 = (uint32_t) (pointer_value_double_fault >> 32);
     interrupt_descriptor_table[8].segment_selector = 1 << 3;
-    interrupt_descriptor_table[8].p_dpl_type = 0x8E00
+    interrupt_descriptor_table[8].p_dpl_type = 0x8E00;
     interrupt_descriptor_table[8].reserved = 0;
     //After that, I can use lidt
     idt_load();
