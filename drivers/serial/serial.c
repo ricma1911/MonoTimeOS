@@ -10,4 +10,9 @@ void serial_print(const char* message){
         );
         i++;
     }
+    __asm__ volatile(
+        "outb %0, %1" 
+        :
+        : "a" ((uint8_t)'\n'), "Nd" (0x3F8)
+    );
 }
