@@ -11,4 +11,4 @@ typedef enum {
 
 void kwrite(const device_type device, const char* message);
 
-#endif IO_H
+#endif
