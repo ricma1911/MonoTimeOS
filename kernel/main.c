@@ -4,7 +4,6 @@
 
 void kernel_main(){
     const char* hw = "Hello, world!";
-    int i = 0;
     kwrite(DEVICE_SERIAL, hw);
     kwrite(DEVICE_VGA, hw);
     idt_init();

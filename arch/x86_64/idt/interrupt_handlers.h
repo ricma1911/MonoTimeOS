@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include <drivers/video/vga.h>
+#include <kernel/io.h>
 #ifndef INTERRUPT_HANDLERS_H
 #define INTERRUPT_HANDLERS_H
 
