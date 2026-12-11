@@ -19,4 +19,7 @@ typedef struct __attribute__ ((aligned(4096))){
     uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
 } l1_table_t;
 
+void initialize_4_level_paging();
+void cr3_init();
+
 #endif
