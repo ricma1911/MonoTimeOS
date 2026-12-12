@@ -8,8 +8,9 @@ void kernel_main(){
     const char* hw = "Hello, world!";
     kwrite(DEVICE_SERIAL, hw);
     kwrite(DEVICE_VGA, hw);
+    initialize_4_level_paging();
     idt_init();
     local_apic_init();
+    //page_fault_test();
     //divide_zero_test();
-    initialize_4_level_paging();
 }

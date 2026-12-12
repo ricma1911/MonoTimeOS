@@ -3,5 +3,6 @@
 #define IDT_TEST_H
 
 void divide_zero_test();
+void page_fault_test();
 
 #endif
