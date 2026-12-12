@@ -7,6 +7,8 @@ void divide_error_handler_event();
 extern void divide_error_handler();
 void double_fault_handler_event();
 extern void double_fault_handler();
+void page_fault_handler_event();
+extern void page_fault_handler();
 
 
 #endif

@@ -10,3 +10,10 @@ void double_fault_handler_event(){
         __asm__ volatile("hlt");
     }
 }
+
+void page_fault_handler_event(){
+    kwrite(DEVICE_SERIAL, "Page fault!");
+    for(;;){
+        __asm__ volatile("hlt");
+    }
+}
