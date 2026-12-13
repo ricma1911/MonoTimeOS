@@ -2,6 +2,8 @@
 #define PAGING_H
 #include <stdint.h>
 #define NUM_ENTRIES (512)
+#define BITMAP_BYTES (10000)
+#define TOTAL_FRAMES (BITMAP_BYTES * 8)
 
 typedef struct __attribute__ ((aligned(4096))){
     uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
@@ -21,5 +23,6 @@ typedef struct __attribute__ ((aligned(4096))){
 
 void initialize_4_level_paging();
 void cr3_init();
+void map_page(uint64_t virt_addr);
 
 #endif
