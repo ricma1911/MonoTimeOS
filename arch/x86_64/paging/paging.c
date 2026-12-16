@@ -4,6 +4,7 @@ l4_table_t l4_table;
 l3_table_t l3_table;
 l2_table_t l2_table;
 l1_table_t l1_table;
+l1_table_t first_free_l1_table;
 
 /*
 Every element has 8 bits and every bit is linked with one frame.
@@ -12,10 +13,12 @@ CURRENTLY UNFINISHED
 uint8_t bitmap_array[BITMAP_BYTES]; //1 for allocated frame, 0 for free frame
 uint64_t last_bit_map_index = 0;
 
+/*
+phys_addr must be aligned with 4096 bytes
+*/
 static void set_bit_map(uint64_t phys_addr){
     uint64_t idx = phys_addr / 0x1000;
-    last_bit_map_index = idx + 1;
-    bitmap_array[idx / 8] |= (1 << (idx % 8));
+    bitmap_array[idx / 8] |= ((uint8_t)1 << (idx % 8));
 }
 
 void initialize_4_level_paging(){
@@ -46,6 +49,11 @@ void initialize_4_level_paging(){
     set_bit_map((uint64_t)&l2_table.entries[0]);
     set_bit_map((uint64_t)&l1_table.entries[0]);
 
+    l2_table.entries[1] = (uint64_t)&first_free_l1_table.entries[0] + 3;
+    for (uint64_t i = NUM_ENTRIES; i < 2*NUM_ENTRIES; i++){
+        first_free_l1_table.entries[i - NUM_ENTRIES] = i * 0x1000ULL + 3ULL;
+    }
+
     //apic start index of l4 is 0, index of l3 is 3, index of l2 is 503, index of l1 is 0
     cr3_init();
 }
@@ -59,7 +67,14 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
     uint16_t l2_index = (virt_addr >> 21) & 0x1FF;
     uint16_t l1_index = (virt_addr >> 12) & 0x1FF;
     if (l4_table.entries[l4_index] == 0) { // no table it should be created
-        l3_table_t* new_l3_table = phys_addr;
+        //l3_table_t* new_l3_table = (l3_table_t*)allocate_frame();
+        //(void)new_l3_table;
         //l4_table.entries[l4_index] = (uint64_t) &new_l3_table.entries[0] + 3;
     }
+
+    //unused
+    (void)flags;
+    (void)l3_index;
+    (void)l2_index;
+    (void)l1_index;
 }
