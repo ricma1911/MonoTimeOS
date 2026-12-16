@@ -58,6 +58,10 @@ void initialize_4_level_paging(){
     cr3_init();
 }
 
+uint64_t allocate_frame(){
+    return 0;
+}
+
 /*
 CURRENTLY UNFINISHED
 */
@@ -66,10 +70,17 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
     uint16_t l3_index = (virt_addr >> 30) & 0x1FF;
     uint16_t l2_index = (virt_addr >> 21) & 0x1FF;
     uint16_t l1_index = (virt_addr >> 12) & 0x1FF;
-    if (l4_table.entries[l4_index] == 0) { // no table it should be created
-        //l3_table_t* new_l3_table = (l3_table_t*)allocate_frame();
-        //(void)new_l3_table;
-        //l4_table.entries[l4_index] = (uint64_t) &new_l3_table.entries[0] + 3;
+    if ((l4_table.entries[l4_index] & 1ULL) == 0) { // no table, so it should be created
+        l3_table_t* new_l3_table = (l3_table_t*)allocate_frame();
+        l2_table_t* new_l2_table = (l2_table_t*)allocate_frame();
+        l1_table_t* new_l1_table = (l1_table_t*)allocate_frame();
+
+        l4_table.entries[l4_index] = (uint64_t)new_l3_table + 3;
+        new_l3_table->entries[l3_index] = (uint64_t)new_l2_table + 3;
+        new_l2_table->entries[l2_index] = (uint64_t)new_l1_table + 3;
+        new_l1_table->entries[l1_index] = allocate_frame();
+    }else {
+
     }
 
     //unused

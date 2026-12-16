@@ -25,4 +25,9 @@ void initialize_4_level_paging();
 void cr3_init();
 void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags);
 
+/*
+This function returns physical address of an allocated frame
+*/
+uint64_t allocate_frame();
+
 #endif
