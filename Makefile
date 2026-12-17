@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -I. -ffreestanding -nostdlib -nostartfiles 
+CFLAGS = -std=c2x -Wall -Werror -Wextra -I. -ffreestanding -nostdlib -nostartfiles 
 
 iso: copy_grub_cfg
 	grub-mkrescue -o monotimeos.iso isodir

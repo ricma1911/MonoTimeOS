@@ -75,6 +75,10 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
         l2_table_t* new_l2_table = (l2_table_t*)allocate_frame();
         l1_table_t* new_l1_table = (l1_table_t*)allocate_frame();
 
+        initialize_table(&new_l3_table->base);
+        initialize_table(&new_l2_table->base);
+        initialize_table(&new_l1_table->base);
+
         l4_table.base.entries[l4_index] = (uint64_t)new_l3_table + 3;
         new_l3_table->base.entries[l3_index] = (uint64_t)new_l2_table + 3;
         new_l2_table->base.entries[l2_index] = (uint64_t)new_l1_table + 3;
@@ -84,8 +88,14 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
     }
 
     //unused
+    (void) phys_addr;
     (void)flags;
     (void)l3_index;
     (void)l2_index;
     (void)l1_index;
+}
+
+void initialize_table(page_table_t* page_table){
+    for(uint64_t i = 0; i < NUM_ENTRIES; i++)
+        page_table->entries[i] = 0;
 }
