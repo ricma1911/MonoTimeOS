@@ -5,20 +5,24 @@
 #define BITMAP_BYTES (10000)
 #define TOTAL_FRAMES (BITMAP_BYTES * 8)
 
-typedef struct __attribute__ ((aligned(4096))){
+typedef struct __attribute__((aligned(4096))){
     uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
+} page_table_t;
+
+typedef struct __attribute__ ((aligned(4096))){
+    page_table_t base;
 } l4_table_t;
 
 typedef struct __attribute__ ((aligned(4096))){
-    uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
+    page_table_t base;
 } l3_table_t;
 
 typedef struct __attribute__ ((aligned(4096))){
-    uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
+    page_table_t base;
 } l2_table_t;
 
 typedef struct __attribute__ ((aligned(4096))){
-    uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
+    page_table_t base;
 } l1_table_t;
 
 void initialize_4_level_paging();

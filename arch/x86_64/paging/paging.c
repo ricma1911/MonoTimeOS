@@ -24,16 +24,16 @@ static void set_bit_map(uint64_t phys_addr){
 void initialize_4_level_paging(){
     //Init
     for (uint64_t i = 0; i < NUM_ENTRIES; i++){
-        l4_table.entries[i] = 0;
-        l3_table.entries[i] = 0;
-        l2_table.entries[i] = 0;
+        l4_table.base.entries[i] = 0;
+        l3_table.base.entries[i] = 0;
+        l2_table.base.entries[i] = 0;
     }
 
-    l4_table.entries[0] = (uint64_t)&l3_table.entries[0] + 3;
-    l3_table.entries[0] = (uint64_t)&l2_table.entries[0] + 3;
-    l2_table.entries[0] = (uint64_t)&l1_table.entries[0] + 3;
+    l4_table.base.entries[0] = (uint64_t)&l3_table.base.entries[0] + 3;
+    l3_table.base.entries[0] = (uint64_t)&l2_table.base.entries[0] + 3;
+    l2_table.base.entries[0] = (uint64_t)&l1_table.base.entries[0] + 3;
     for (uint64_t i = 0; i < NUM_ENTRIES; i++){
-        l1_table.entries[i] = i * 0x1000ULL + 3ULL;
+        l1_table.base.entries[i] = i * 0x1000ULL + 3ULL;
     }
 
     /*
@@ -44,14 +44,14 @@ void initialize_4_level_paging(){
         bitmap_array[i] = 0xFF;
         last_bit_map_index += 8;
     }
-    set_bit_map((uint64_t)&l4_table.entries[0]);
-    set_bit_map((uint64_t)&l3_table.entries[0]);
-    set_bit_map((uint64_t)&l2_table.entries[0]);
-    set_bit_map((uint64_t)&l1_table.entries[0]);
+    set_bit_map((uint64_t)&l4_table.base.entries[0]);
+    set_bit_map((uint64_t)&l3_table.base.entries[0]);
+    set_bit_map((uint64_t)&l2_table.base.entries[0]);
+    set_bit_map((uint64_t)&l1_table.base.entries[0]);
 
-    l2_table.entries[1] = (uint64_t)&first_free_l1_table.entries[0] + 3;
+    l2_table.base.entries[1] = (uint64_t)&first_free_l1_table.base.entries[0] + 3;
     for (uint64_t i = NUM_ENTRIES; i < 2*NUM_ENTRIES; i++){
-        first_free_l1_table.entries[i - NUM_ENTRIES] = i * 0x1000ULL + 3ULL;
+        first_free_l1_table.base.entries[i - NUM_ENTRIES] = i * 0x1000ULL + 3ULL;
     }
 
     //apic start index of l4 is 0, index of l3 is 3, index of l2 is 503, index of l1 is 0
@@ -70,15 +70,15 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
     uint16_t l3_index = (virt_addr >> 30) & 0x1FF;
     uint16_t l2_index = (virt_addr >> 21) & 0x1FF;
     uint16_t l1_index = (virt_addr >> 12) & 0x1FF;
-    if ((l4_table.entries[l4_index] & 1ULL) == 0) { // no table, so it should be created
+    if ((l4_table.base.entries[l4_index] & 1ULL) == 0) { // no table, so it should be created
         l3_table_t* new_l3_table = (l3_table_t*)allocate_frame();
         l2_table_t* new_l2_table = (l2_table_t*)allocate_frame();
         l1_table_t* new_l1_table = (l1_table_t*)allocate_frame();
 
-        l4_table.entries[l4_index] = (uint64_t)new_l3_table + 3;
-        new_l3_table->entries[l3_index] = (uint64_t)new_l2_table + 3;
-        new_l2_table->entries[l2_index] = (uint64_t)new_l1_table + 3;
-        new_l1_table->entries[l1_index] = allocate_frame();
+        l4_table.base.entries[l4_index] = (uint64_t)new_l3_table + 3;
+        new_l3_table->base.entries[l3_index] = (uint64_t)new_l2_table + 3;
+        new_l2_table->base.entries[l2_index] = (uint64_t)new_l1_table + 3;
+        new_l1_table->base.entries[l1_index] = allocate_frame();
     }else {
 
     }
