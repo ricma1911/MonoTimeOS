@@ -11,12 +11,12 @@ multiboot2_header:
     .short 0 # flags: value is 0 because end tag is mandatory
     .long 8 # end tag size in bytes
 
-.bss 
+.section .boot.bss, "aw", @nobits 
     stack_bottom: 
     .space 1 << 14 # stack size 2^14 bytes (16 KB)
     stack_top:
 
-.bss 
+.section .boot.bss, "aw", @nobits 
 .balign 4096 # 2^12, alignment for paging tables
 pml4:
     .space 1 << 12 # PML4
@@ -26,18 +26,17 @@ pd:
     .space 1 << 12 # PD
 
 
-.data 
+.section .boot.data, "aw", @progbits 
 gdt: # Global Descriptor Table
     .quad 0 # null descriptor
     .quad 0x00B09A0000000000 # code segment descriptor
 
-.data 
 gdtr:
     .short 0 # Limit of GDT 
     .quad 0 # Base address of GDT
 
-.text
 .code32
+.section .boot, "ax"
 .globl _start
 _start:
     mov esp, offset stack_top 
