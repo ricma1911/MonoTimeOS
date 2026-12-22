@@ -28,10 +28,12 @@ void initialize_4_level_paging(){
         l3_table.base.entries[i] = 0;
         l2_table.base.entries[i] = 0;
     }
+    l4_table.base.entries[0] = VIRT_TO_PHYS((uint64_t)&l3_table.base.entries[0]) + 3;
+    l3_table.base.entries[0] = VIRT_TO_PHYS((uint64_t)&l2_table.base.entries[0]) + 3;
 
-    l4_table.base.entries[0] = (uint64_t)&l3_table.base.entries[0] + 3;
-    l3_table.base.entries[0] = (uint64_t)&l2_table.base.entries[0] + 3;
-    l2_table.base.entries[0] = (uint64_t)&l1_table.base.entries[0] + 3;
+    l4_table.base.entries[511] = VIRT_TO_PHYS((uint64_t)&l3_table.base.entries[0]) + 3;
+    l3_table.base.entries[510] = VIRT_TO_PHYS((uint64_t)&l2_table.base.entries[0]) + 3;
+    l2_table.base.entries[0] = VIRT_TO_PHYS((uint64_t)&l1_table.base.entries[0]) + 3;
     for (uint64_t i = 0; i < NUM_ENTRIES; i++){
         l1_table.base.entries[i] = i * 0x1000ULL + 3ULL;
     }
@@ -44,18 +46,19 @@ void initialize_4_level_paging(){
         bitmap_array[i] = 0xFF;
         last_bit_map_index += 8;
     }
-    set_bit_map((uint64_t)&l4_table.base.entries[0]);
-    set_bit_map((uint64_t)&l3_table.base.entries[0]);
-    set_bit_map((uint64_t)&l2_table.base.entries[0]);
-    set_bit_map((uint64_t)&l1_table.base.entries[0]);
+    
+    set_bit_map(VIRT_TO_PHYS((uint64_t)&l4_table.base.entries[0]));
+    set_bit_map(VIRT_TO_PHYS((uint64_t)&l3_table.base.entries[0]));
+    set_bit_map(VIRT_TO_PHYS((uint64_t)&l2_table.base.entries[0]));
+    set_bit_map(VIRT_TO_PHYS((uint64_t)&l1_table.base.entries[0]));
 
-    l2_table.base.entries[1] = (uint64_t)&first_free_l1_table.base.entries[0] + 3;
+    l2_table.base.entries[1] = VIRT_TO_PHYS((uint64_t)&first_free_l1_table.base.entries[0]) + 3;
     for (uint64_t i = NUM_ENTRIES; i < 2*NUM_ENTRIES; i++){
         first_free_l1_table.base.entries[i - NUM_ENTRIES] = i * 0x1000ULL + 3ULL;
     }
 
     //apic start index of l4 is 0, index of l3 is 3, index of l2 is 503, index of l1 is 0
-    cr3_init();
+    cr3_init(VIRT_TO_PHYS((uint64_t)&l4_table.base.entries[0]));
 }
 
 uint64_t allocate_frame(){
