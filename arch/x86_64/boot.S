@@ -16,6 +16,12 @@ multiboot2_header:
     .space 1 << 14 # stack size 2^14 bytes (16 KB)
     stack_top:
 
+# with higher half virtual address
+.bss 
+    new_stack_bottom:
+    .space 1 << 14
+    new_stack_top:
+
 .section .boot.bss, "aw", @nobits 
 .balign 4096 # 2^12, alignment for paging tables
 pml4:
@@ -72,6 +78,7 @@ _start:
     ljmp 0x08, offset long_mode_start #0x08 because that is an offset to the code segment descriptor, offset long_mode_start is an address to the label
     .code64
     long_mode_start:
+        mov rsp, offset new_stack_top
         call kernel_main
 
     #END
