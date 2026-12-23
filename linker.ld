@@ -40,4 +40,10 @@ SECTIONS
         *(.data)
     } : LOAD_DATA
 
+    .rodata : AT(ADDR(.rodata) - KERNEL_VMA)
+    {
+        *(.rodata)
+    } : LOAD_DATA
+
+
 }

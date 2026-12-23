@@ -13,4 +13,8 @@ void kernel_main(){
     local_apic_init();
     //page_fault_test();
     //divide_zero_test();
+
+    while(1){
+
+    }
 }
