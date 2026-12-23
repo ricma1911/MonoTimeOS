@@ -28,8 +28,6 @@ void initialize_4_level_paging(){
         l3_table.base.entries[i] = 0;
         l2_table.base.entries[i] = 0;
     }
-    l4_table.base.entries[0] = VIRT_TO_PHYS((uint64_t)&l3_table.base.entries[0]) + 3;
-    l3_table.base.entries[0] = VIRT_TO_PHYS((uint64_t)&l2_table.base.entries[0]) + 3;
 
     l4_table.base.entries[511] = VIRT_TO_PHYS((uint64_t)&l3_table.base.entries[0]) + 3;
     l3_table.base.entries[510] = VIRT_TO_PHYS((uint64_t)&l2_table.base.entries[0]) + 3;
