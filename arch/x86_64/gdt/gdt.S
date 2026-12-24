@@ -15,6 +15,8 @@ gdt_load:
     mov word ptr [gdtr], 0x0F # first two bytes is limit = 16 - 1
     mov qword ptr [gdtr + 2], offset gdt # four bytes for the address of gdt (Global descriptor table)
     lgdt [gdtr]
+    mov rax, 0
+    mov ss, rax
     ret
 
 .section .note.GNU-stack,"",@progbits
