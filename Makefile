@@ -16,7 +16,7 @@ mkdir_boot: mkdir
 mkdir: kernel.elf 
 	mkdir -p isodir
 
-kernel.elf: main.o boot.o vga.o idt_combined.o io.o serial.o apic.o apic_as.o paging.o paging_as.o
+kernel.elf: main.o boot.o vga.o idt_combined.o io.o serial.o apic.o apic_as.o paging.o paging_as.o gdt.o gdt_as.o
 	$(CC) $(CFLAGS) -Wl,--build-id=none -no-pie -T linker.ld $^ -o kernel.elf
 
 main.o: kernel/main.c
@@ -42,6 +42,12 @@ vga.o: drivers/video/vga.c
 
 serial.o: drivers/serial/serial.c
 	$(CC) $(CFLAGS) -c $< -o serial.o
+
+gdt_as.o: arch/x86_64/gdt/gdt.S
+	$(CC) $(CFLAGS) -c $< -o gdt_as.o
+
+gdt.o: arch/x86_64/gdt/gdt.c
+	$(CC) $(CFLAGS) -c $< -o gdt.o
 
 idt_combined.o: idt.o idt_load.o interrupt_handlers.o idt_test.o
 	$(CC) $(CFLAGS) -Wl,-r -no-pie $^ -o idt_combined.o
