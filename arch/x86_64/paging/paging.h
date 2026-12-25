@@ -33,8 +33,12 @@ void cr3_init(uint64_t phys_addr);
 void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags);
 void initialize_table(page_table_t* page_table);
 /*
-This function returns physical address of an allocated frame
+This function returns physical address of an allocated frame and it is used only for RAM bitmap
 */
 uint64_t allocate_frame();
+/*
+This function allocates physical frame for a virtual address and maps it with paging tables
+*/
+void alloc_and_map_page(uint64_t virt_addr, uint64_t flags);
 
 #endif
