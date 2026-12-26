@@ -71,29 +71,29 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
     uint16_t l3_index = (virt_addr >> 30) & 0x1FF;
     uint16_t l2_index = (virt_addr >> 21) & 0x1FF;
     uint16_t l1_index = (virt_addr >> 12) & 0x1FF;
-    if ((l4_table.base.entries[l4_index] & 1ULL) == 0) { // no table, so it should be created
+
+    if ((l4_table.base.entries[l4_index] & PRESENT_BIT) == 0) { // no L3 table, so it should be created
         l3_table_t* new_l3_table = (l3_table_t*)PHYS_TO_VIRT(allocate_frame());
-        l2_table_t* new_l2_table = (l2_table_t*)PHYS_TO_VIRT(allocate_frame());
-        l1_table_t* new_l1_table = (l1_table_t*)PHYS_TO_VIRT(allocate_frame());
-
         initialize_table(&new_l3_table->base);
-        initialize_table(&new_l2_table->base);
-        initialize_table(&new_l1_table->base);
-
-        l4_table.base.entries[l4_index] = VIRT_TO_PHYS((uint64_t)new_l3_table) + 3;
-        new_l3_table->base.entries[l3_index] = VIRT_TO_PHYS((uint64_t)new_l2_table) + 3;
-        new_l2_table->base.entries[l2_index] = VIRT_TO_PHYS((uint64_t)new_l1_table) + 3;
-        new_l1_table->base.entries[l1_index] = phys_addr;
-    }else {
-
+        l4_table.base.entries[l4_index] = VIRT_TO_PHYS((uint64_t)new_l3_table) | PRESENT_BIT | RW_BIT;
     }
 
-    //unused
-    (void) phys_addr;
-    (void)flags;
-    (void)l3_index;
-    (void)l2_index;
-    (void)l1_index;
+    l3_table_t* current_l3_table = (l3_table_t*)PHYS_TO_VIRT((uint64_t)l4_table.base.entries[l4_index] & PAGE_ADDR_MASK);
+    if ((current_l3_table->base.entries[l3_index] & PRESENT_BIT) == 0) { // no L2 table, so it should be created
+        l2_table_t* new_l2_table = (l2_table_t*)PHYS_TO_VIRT(allocate_frame());
+        initialize_table(&new_l2_table->base);
+        current_l3_table->base.entries[l3_index] = VIRT_TO_PHYS((uint64_t)new_l2_table) | (PRESENT_BIT | RW_BIT);
+    }
+
+    l2_table_t* current_l2_table = (l2_table_t*)PHYS_TO_VIRT((uint64_t)current_l3_table->base.entries[l3_index] & PAGE_ADDR_MASK);
+    if ((current_l2_table->base.entries[l2_index] & PRESENT_BIT) == 0){ // no L1 table, so it should be created
+        l1_table_t* new_l1_table = (l1_table_t*)PHYS_TO_VIRT(allocate_frame());
+        initialize_table(&new_l1_table->base);
+        current_l2_table->base.entries[l2_index] = VIRT_TO_PHYS((uint64_t)new_l1_table)| (PRESENT_BIT | RW_BIT);
+    }
+
+    l1_table_t* current_l1_table = (l1_table_t*)PHYS_TO_VIRT((uint64_t) current_l2_table->base.entries[l2_index] & PAGE_ADDR_MASK);
+    current_l1_table->base.entries[l1_index] = (phys_addr & PAGE_ADDR_MASK) | flags;
 }
 
 void alloc_and_map_page(uint64_t virt_addr, uint64_t flags){
