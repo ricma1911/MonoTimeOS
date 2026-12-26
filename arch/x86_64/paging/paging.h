@@ -6,7 +6,9 @@
 #define TOTAL_FRAMES (BITMAP_BYTES * 8)
 #define VIRT_TO_PHYS(addr) ((addr) - 0xFFFFFFFF80000000ULL)
 #define PHYS_TO_VIRT(addr) ((addr) + 0xFFFFFFFF80000000ULL)
-
+#define PAGE_ADDR_MASK (0x000FFFFFFFFFF000ULL)
+#define PRESENT_BIT (1ULL) // present bit for entry
+#define RW_BIT (2ULL) // read/write bit for entry
 
 typedef struct __attribute__((aligned(4096))){
     uint64_t entries[NUM_ENTRIES]; //512 * 8 = 4096 bytes
