@@ -1,5 +1,6 @@
 #include "apic.h"
 
 void local_apic_init(){
-    apic_start();
+    uint64_t physical_apic_addr = apic_start();
+    (void)physical_apic_addr;
 }

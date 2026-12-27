@@ -12,9 +12,6 @@ apic_start:
     and edx, (1 << 9)
     cmp edx, 0 # if it is 0 then there is no local apic.
     je no_local_apic
-
-    push rax
-    push rdx 
     push rcx 
 
     mov ecx, 0x1B # index of MSR IA32_APIC_BASE
@@ -24,9 +21,10 @@ apic_start:
     wrmsr # I write edx:eax in MSR
 
     pop rcx
-    pop rdx 
-    pop rax
-    
+  
+    #now I need to put edx:eax in rax eax - are first 32 bits of rax, and edx are first 32 bits of rdx
+    shl rdx, 32 # shift left 
+    or rax, rdx
     ret
 
     no_local_apic:

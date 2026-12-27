@@ -5,6 +5,6 @@
 #include <arch/x86_64/idt/idt.h>
 
 void local_apic_init();
-extern void apic_start();
+extern uint64_t apic_start();
 
 #endif
