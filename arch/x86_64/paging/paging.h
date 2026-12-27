@@ -32,6 +32,7 @@ typedef struct __attribute__ ((aligned(4096))){
 
 void initialize_4_level_paging();
 void cr3_init(uint64_t phys_addr);
+void tlb_flush(uint64_t virt_addr);
 void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags);
 void initialize_table(page_table_t* page_table);
 /*

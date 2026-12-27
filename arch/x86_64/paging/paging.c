@@ -63,9 +63,6 @@ uint64_t allocate_frame(){
     return 0;
 }
 
-/*
-CURRENTLY UNFINISHED
-*/
 void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
     uint16_t l4_index = (virt_addr >> 39) & 0x1FF;
     uint16_t l3_index = (virt_addr >> 30) & 0x1FF;
@@ -94,6 +91,8 @@ void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
 
     l1_table_t* current_l1_table = (l1_table_t*)PHYS_TO_VIRT((uint64_t) current_l2_table->base.entries[l2_index] & PAGE_ADDR_MASK);
     current_l1_table->base.entries[l1_index] = (phys_addr & PAGE_ADDR_MASK) | flags;
+
+    tlb_flush(virt_addr);
 }
 
 void alloc_and_map_page(uint64_t virt_addr, uint64_t flags){
