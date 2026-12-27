@@ -21,6 +21,10 @@ static void set_bit_map(uint64_t phys_addr){
     bitmap_array[idx / 8] |= ((uint8_t)1 << (idx % 8));
 }
 
+static uint64_t get_bit(uint64_t idx){
+    return bitmap_array[idx / 8] & (1ULL << (idx % 8));
+}
+
 void initialize_4_level_paging(){
     //Init
     for (uint64_t i = 0; i < NUM_ENTRIES; i++){
@@ -60,7 +64,16 @@ void initialize_4_level_paging(){
 }
 
 uint64_t allocate_frame(){
-    return 0;
+    for(;;){
+        if (get_bit(last_bit_map_index) == 0ULL)
+            break;
+        last_bit_map_index++;
+    }
+    uint64_t i = last_bit_map_index / 8;
+    bitmap_array[i] |= (1ULL << (last_bit_map_index % 8));
+    uint64_t phys_addr = last_bit_map_index * 0x1000ULL;
+    last_bit_map_index++;
+    return phys_addr;
 }
 
 void map_page(uint64_t virt_addr, uint64_t phys_addr, uint64_t flags){
