@@ -2,5 +2,5 @@
 
 void local_apic_init(){
     uint64_t physical_apic_addr = apic_start();
-    (void)physical_apic_addr;
+    map_page(MMIO_VIRT_BASE, physical_apic_addr, (PRESENT_BIT | RW_BIT | CACHE_DISABLE_BIT));
 }
