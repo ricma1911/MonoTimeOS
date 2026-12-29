@@ -1,5 +1,7 @@
 #include "apic.h"
 
+static void apic_timer_init();
+
 void local_apic_init(){
     uint64_t physical_apic_addr = apic_start();
     map_page(MMIO_VIRT_BASE, physical_apic_addr, (PRESENT_BIT | RW_BIT | CACHE_DISABLE_BIT));
@@ -13,4 +15,10 @@ void local_apic_init(){
     *svr = svr_data;
 
     pic_disable();
+
+    apic_timer_init();
+}
+
+static void apic_timer_init(){
+    
 }
