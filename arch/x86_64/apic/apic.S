@@ -1,5 +1,7 @@
 .intel_syntax noprefix
 
+#include "apic.h"
+
 .text
 .globl apic_start
 apic_start:
@@ -30,5 +32,13 @@ apic_start:
     no_local_apic:
         # TO DO
         ret
+
+.globl pic_disable
+pic_disable:
+    mov al, PIC_BLOCK_MASK
+    out MASTER_PIC, al
+    out SLAVE_PIC, al
+    ret
+
 
 .section .note.GNU-stack,"",@progbits

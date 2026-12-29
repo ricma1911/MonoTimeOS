@@ -11,4 +11,6 @@ void local_apic_init(){
     svr_data |= SPURIOUS_VECTOR;
     //write 
     *svr = svr_data;
+
+    pic_disable();
 }
