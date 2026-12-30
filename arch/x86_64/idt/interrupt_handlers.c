@@ -20,3 +20,7 @@ void page_fault_handler_event(){
         __asm__ volatile("hlt");
     }
 }
+
+void apic_timer_interrupt_handler_event(){
+    kwrite(DEVICE_SERIAL, "Tick!");
+}

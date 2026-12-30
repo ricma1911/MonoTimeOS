@@ -29,6 +29,14 @@ void idt_init(){
     interrupt_descriptor_table[14].segment_selector = 1 << 3;
     interrupt_descriptor_table[14].p_dpl_type = 0x8E00;
     interrupt_descriptor_table[14].reserved = 0;
+
+    uint64_t pointer_value_apic_timer_interrupt = (uint64_t)*apic_timer_interrupt_handler;
+    interrupt_descriptor_table[32].offset_1 = (uint16_t) pointer_value_apic_timer_interrupt;
+    interrupt_descriptor_table[32].offset_2 = (uint16_t) (pointer_value_apic_timer_interrupt >> 16);
+    interrupt_descriptor_table[32].offset_3 = (uint32_t) (pointer_value_apic_timer_interrupt >> 32);
+    interrupt_descriptor_table[32].segment_selector = 1 << 3;
+    interrupt_descriptor_table[32].p_dpl_type = 0x8E00;
+    interrupt_descriptor_table[32].reserved = 0;
     
     //After that, I can use lidt
     idt_load();

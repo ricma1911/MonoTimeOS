@@ -9,6 +9,8 @@ void double_fault_handler_event();
 extern void double_fault_handler();
 void page_fault_handler_event();
 extern void page_fault_handler();
+void apic_timer_interrupt_handler_event();
+extern void apic_timer_interrupt_handler();
 
 
 #endif
