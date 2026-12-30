@@ -16,6 +16,7 @@ void kernel_main(){
     //page_fault_test();
     //divide_zero_test();
 
+    __asm__ volatile("sti");
     for(;;){
         __asm__ volatile("hlt");
     }
