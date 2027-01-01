@@ -16,7 +16,7 @@ mkdir_boot: mkdir
 mkdir: kernel.elf 
 	mkdir -p isodir
 
-kernel.elf: main.o boot.o vga.o idt_combined.o io.o serial.o apic.o apic_as.o paging.o paging_as.o gdt.o gdt_as.o
+kernel.elf: main.o boot.o vga.o idt_combined.o io.o serial.o apic.o apic_as.o paging.o paging_as.o gdt.o gdt_as.o ioapic.o
 	$(CC) $(CFLAGS) -Wl,--build-id=none -no-pie -T linker.ld $^ -o kernel.elf
 
 main.o: kernel/main.c
@@ -27,6 +27,9 @@ apic.o: arch/x86_64/apic/apic.c
 
 apic_as.o: arch/x86_64/apic/apic.S
 	$(CC) $(CFLAGS) -c $< -o apic_as.o
+
+ioapic.o: arch/x86_64/ioapic/ioapic.c arch/x86_64/ioapic/ioapic.h
+	$(CC) $(CFLAGS) -c $< -o ioapic.o
 
 paging.o: arch/x86_64/paging/paging.c 
 	$(CC) $(CFLAGS) -c $< -o paging.o

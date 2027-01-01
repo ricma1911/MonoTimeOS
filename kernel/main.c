@@ -4,6 +4,7 @@
 #include <arch/x86_64/apic/apic.h>
 #include <arch/x86_64/paging/paging.h>
 #include <arch/x86_64/gdt/gdt.h>
+#include <arch/x86_64/ioapic/ioapic.h>
 
 void kernel_main(){
     initialize_4_level_paging();
@@ -13,6 +14,7 @@ void kernel_main(){
     gdt_init();
     idt_init();
     local_apic_init();
+    ioapic_init();
     //page_fault_test();
     //divide_zero_test();
 
