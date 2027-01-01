@@ -23,4 +23,5 @@ void page_fault_handler_event(){
 
 void apic_timer_interrupt_handler_event(){
     kwrite(DEVICE_SERIAL, "Tick!");
+    reset_eoi();
 }

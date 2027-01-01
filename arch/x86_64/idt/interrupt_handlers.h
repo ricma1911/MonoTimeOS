@@ -1,7 +1,9 @@
-#include <stdint.h>
-#include <kernel/io.h>
 #ifndef INTERRUPT_HANDLERS_H
 #define INTERRUPT_HANDLERS_H
+
+#include <stdint.h>
+#include <kernel/io.h>
+#include "arch/x86_64/apic/apic.h"
 
 void divide_error_handler_event();
 extern void divide_error_handler();

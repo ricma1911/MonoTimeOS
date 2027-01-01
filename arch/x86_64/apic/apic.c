@@ -1,5 +1,7 @@
 #include "apic.h"
 
+#define APIC_EOI_REGISTER (APIC_BASE + 0xB0ULL)
+
 static void apic_timer_init();
 
 void local_apic_init(){
@@ -42,4 +44,9 @@ static void apic_timer_init(){
 
     *initial_count_addr = INITIAL_COUNT_VALUE;
 
+}
+
+void reset_eoi(){
+    volatile uint32_t* eoi_addr = (volatile uint32_t*) APIC_EOI_REGISTER;
+    *eoi_addr = 0;
 }

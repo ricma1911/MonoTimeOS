@@ -26,6 +26,7 @@
 void local_apic_init();
 void pic_disable();
 extern uint64_t apic_start();
+void reset_eoi();
 
 #endif
 
