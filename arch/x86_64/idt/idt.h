@@ -2,6 +2,8 @@
 #ifndef IDT_H
 #define IDT_H
 
+#define KEYBOARD_INTERRUPT_INDEX (33U)
+
 typedef struct __attribute__((packed)){
     uint16_t offset_1; // offset 0..15
     uint16_t segment_selector; 
